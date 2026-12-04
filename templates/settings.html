@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASTR - Settings</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='pages.css') }}">
+</head>
+<body>
+  <div class="page-layout">
+    <aside class="page-sidebar">
+      <div class="page-logo">ASTR</div>
+      <nav class="page-menu">
+        <a href="/">Dashboard</a>
+        <a href="/reports">Reports</a>
+        <a href="/transactions">Transaction</a>
+        <a href="/analytics">Refined county</a>
+        <a href="/alerts">Alert Status</a>
+        <a class="active" href="/settings">Settings</a>
+      </nav>
+    </aside>
+
+    <main class="page-main">
+      <header class="page-header">
+        <h1>Settings - Detection Rules</h1>
+      </header>
+
+      <div class="panel">
+        <div class="controls" style="flex-direction:column;align-items:stretch;">
+          <div>
+            <div class="controls" style="justify-content:space-between;">
+              <span style="font-weight:800;">Risk threshold</span>
+              <span id="riskValue" style="font-weight:900;">70</span>
+            </div>
+            <input id="riskThreshold" type="range" min="0" max="100" value="70" style="width:100%;margin-top:8px;">
+          </div>
+
+          <label class="controls" style="justify-content:space-between;border:1px solid #ced8e7;border-radius:10px;padding:10px;">
+            <span style="font-weight:700;">Large transaction detection</span>
+            <input id="largeTx" type="checkbox">
+          </label>
+          <label class="controls" style="justify-content:space-between;border:1px solid #ced8e7;border-radius:10px;padding:10px;">
+            <span style="font-weight:700;">Location anomaly detection</span>
+            <input id="locAnom" type="checkbox">
+          </label>
+          <label class="controls" style="justify-content:space-between;border:1px solid #ced8e7;border-radius:10px;padding:10px;">
+            <span style="font-weight:700;">Rapid transaction detection</span>
+            <input id="rapidTx" type="checkbox">
+          </label>
+
+          <div class="controls">
+            <button id="saveBtn" class="btn primary">Save</button>
+            <button id="reloadBtn" class="btn secondary">Reload</button>
+          </div>
+        </div>
+
+        <div id="toast"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='settings.js') }}"></script>
+</body>
+</html>
+

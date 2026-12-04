@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASTR - Reports</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='pages.css') }}">
+</head>
+<body>
+  <div class="page-layout">
+    <aside class="page-sidebar">
+      <div class="page-logo">ASTR</div>
+      <nav class="page-menu">
+        <a href="/">Dashboard</a>
+        <a class="active" href="/reports">Reports</a>
+        <a href="/transactions">Transaction</a>
+        <a href="/analytics">Refined county</a>
+        <a href="/alerts">Alert Status</a>
+        <a href="/settings">Settings</a>
+      </nav>
+    </aside>
+
+    <main class="page-main">
+      <header class="page-header">
+        <h1>Reports - Suspicious Transactions</h1>
+      </header>
+
+      <div class="panel">
+        <div class="controls">
+          <input id="userId" placeholder="User ID (e.g. USR-123)" />
+          <input id="minRisk" type="number" placeholder="Min Risk Score (0-100)" />
+          <input id="fromDate" type="date" />
+          <input id="toDate" type="date" />
+          <button id="applyBtn" class="btn primary">Apply</button>
+          <button id="resetBtn" class="btn secondary">Reset</button>
+        </div>
+        <div id="toast"></div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Transaction ID</th>
+              <th>User ID</th>
+              <th>Amount</th>
+              <th>Risk Score</th>
+              <th>Status</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="reportRows"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='reports.js') }}"></script>
+</body>
+</html>
+
