@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASTR - Transactions</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='pages.css') }}">
+</head>
+<body>
+  <div class="page-layout">
+    <aside class="page-sidebar">
+      <div class="page-logo">ASTR</div>
+      <nav class="page-menu">
+        <a href="/">Dashboard</a>
+        <a href="/reports">Reports</a>
+        <a class="active" href="/transactions">Transaction</a>
+        <a href="/analytics">Refined county</a>
+        <a href="/alerts">Alert Status</a>
+        <a href="/settings">Settings</a>
+      </nav>
+    </aside>
+
+    <main class="page-main">
+      <header class="page-header">
+        <h1>Transactions - Live Feed</h1>
+      </header>
+
+      <div class="panel">
+        <div class="controls">
+          <input id="q" placeholder="Search txn/user/location" />
+          <input id="minRisk" type="number" placeholder="Min risk score" />
+          <select id="tier">
+            <option value="">All tiers</option>
+            <option value="LOW">LOW</option>
+            <option value="MEDIUM">MEDIUM</option>
+            <option value="HIGH">HIGH</option>
+          </select>
+          <button id="refreshBtn" class="btn primary">Refresh now</button>
+          <span class="note">Auto-refresh every 5 seconds</span>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>txn_id</th>
+              <th>user_id</th>
+              <th>amount</th>
+              <th>location</th>
+              <th>timestamp</th>
+              <th>risk_score</th>
+            </tr>
+          </thead>
+          <tbody id="txRows"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='transactions.js') }}"></script>
+</body>
+</html>
+

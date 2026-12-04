@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASTR - Refined Analytics</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='pages.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="page-layout">
+    <aside class="page-sidebar">
+      <div class="page-logo">ASTR</div>
+      <nav class="page-menu">
+        <a href="/">Dashboard</a>
+        <a href="/reports">Reports</a>
+        <a href="/transactions">Transaction</a>
+        <a class="active" href="/analytics">Refined county</a>
+        <a href="/alerts">Alert Status</a>
+        <a href="/settings">Settings</a>
+      </nav>
+    </aside>
+
+    <main class="page-main">
+      <header class="page-header">
+        <h1>Refined Analytics</h1>
+      </header>
+
+      <div class="panel">
+        <div class="grid-3">
+          <div class="kpi">
+            <div class="label">Total transactions</div>
+            <div class="value" id="kpiTotal">0</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Suspicious transactions %</div>
+            <div class="value" id="kpiSuspPct">0%</div>
+          </div>
+          <div class="kpi">
+            <div class="label">High-risk count</div>
+            <div class="value" id="kpiHigh">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin:0 0 10px;font-size:22px;">Transactions over time</h3>
+        <canvas id="lineChart" height="120"></canvas>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin:0 0 10px;font-size:22px;">Risk distribution</h3>
+        <canvas id="pieChart" height="120"></canvas>
+      </div>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='analytics.js') }}"></script>
+</body>
+</html>
+

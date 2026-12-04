@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASTR - Alert Status</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='pages.css') }}">
+</head>
+<body>
+  <div class="page-layout">
+    <aside class="page-sidebar">
+      <div class="page-logo">ASTR</div>
+      <nav class="page-menu">
+        <a href="/">Dashboard</a>
+        <a href="/reports">Reports</a>
+        <a href="/transactions">Transaction</a>
+        <a href="/analytics">Refined county</a>
+        <a class="active" href="/alerts">Alert Status</a>
+        <a href="/settings">Settings</a>
+      </nav>
+    </aside>
+
+    <main class="page-main">
+      <header class="page-header">
+        <h1>Alert Status</h1>
+      </header>
+
+      <div class="panel">
+        <div class="controls">
+          <button id="refreshBtn" class="btn primary">Refresh</button>
+          <span class="note">Polling every 5 seconds</span>
+        </div>
+        <div id="toast"></div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Alert ID</th>
+              <th>Transaction ID</th>
+              <th>Severity</th>
+              <th>Status</th>
+              <th>Timestamp</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="alertRows"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='alerts.js') }}"></script>
+</body>
+</html>
+

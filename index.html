@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASTR Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="logo">ASTR</div>
+            <nav class="menu">
+                <a class="menu-item active" href="/">Dashboard</a>
+                <a class="menu-item" href="/reports">Reports</a>
+                <a class="menu-item" href="/transactions">Transaction</a>
+                <a class="menu-item" href="/analytics">Refined county</a>
+                <a class="menu-item" href="/alerts">Alert Status</a>
+                <a class="menu-item" href="/settings">Settings</a>
+            </nav>
+        </aside>
+
+        <main class="main">
+            <header>
+                <h1>ASTR: Automated Suspicious Transaction Reporter</h1>
+            </header>
+
+            <section class="dashboard">
+                <div class="left-pane">
+                    <div class="card">
+                        <h3>Refined Kaggle Dataset (sample_data.csv)</h3>
+                        <button id="loadDatasetBtn" class="primary">Auto Load Dataset</button>
+                        <p id="status" class="status"></p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Summary Charts</h3>
+                        <canvas id="barChart" width="320" height="170"></canvas>
+                    </div>
+
+                    <div class="card">
+                        <h3>Quick Actions</h3>
+                        <button id="refreshBtn" class="secondary">Refresh Dashboard</button>
+                        <button id="exportBtn" class="secondary">Export Report (JSON)</button>
+                    </div>
+                </div>
+
+                <div class="right-pane">
+                    <div class="card">
+                        <div class="table-header">
+                            <h3>Transaction Monitoring Table</h3>
+                            <div class="filters">
+                                <input id="searchInput" type="text" placeholder="Search Txn / Account">
+                                <select id="riskFilter">
+                                    <option value="ALL">All Risk Tiers</option>
+                                    <option value="LOW">LOW</option>
+                                    <option value="MEDIUM">MEDIUM</option>
+                                    <option value="HIGH">HIGH</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>Total: <b id="sumTotal">0</b></span>
+                            <span>Low: <b id="sumLow">0</b></span>
+                            <span>Medium: <b id="sumMedium">0</b></span>
+                            <span>High: <b id="sumHigh">0</b></span>
+                            <span>Suspicious: <b id="sumSuspicious">0</b></span>
+                        </div>
+
+                        <table id="resultsTable">
+                            <thead>
+                                <tr>
+                                    <th>Txn ID</th>
+                                    <th>Account ID</th>
+                                    <th>Amount</th>
+                                    <th>Location</th>
+                                    <th>Composite Score</th>
+                                    <th>Risk Tier</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
